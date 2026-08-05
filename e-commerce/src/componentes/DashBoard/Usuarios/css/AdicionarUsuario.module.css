@@ -1,0 +1,208 @@
+:root {
+  --bg-gradient: linear-gradient(180deg, #0b111e 0%, #0d1321 100%);
+  --card-bg: #151c2c;
+  --border-color: #1e293b;
+  --input-bg: #0b111e;
+  --primary-color: #3b82f6;
+  --primary-gradient: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  --hover-bg: rgba(255, 255, 255, 0.04);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-disabled: #64748b;
+}
+
+.containerUsuario {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+}
+
+.pageTitle {
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.cardCustom {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.cardHeaderCustom {
+  background-color: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.labelCustom {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.labelCustomAvatar {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.labelSubtext {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.inputCustom,
+.selectCustom {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.inputCustom::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.inputCustom:focus,
+.selectCustom:focus {
+  background-color: var(--input-bg);
+  border-color: var(--primary-color);
+  color: var(--text-main);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  outline: none;
+}
+
+.inputCustom:disabled {
+  background-color: rgba(11, 17, 30, 0.6);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  border: 1px solid var(--border-color);
+}
+
+.selectCustom option {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: white;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.25);
+  font-size: 1rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnPrimary {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #ffffff;
+  padding: 8px 16px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+.btnSecondary {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btnSecondary:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-main);
+}
+
+
+/* Mensagens de Feedback */
+
+.containerMensagem {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+}
+
+.mensagemSucesso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 18px;
+  border-radius: 10px;
+
+  background: rgba(15, 30, 22, 0.97);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+
+.mensagemSucesso.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mensagemErro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 18px;
+  border-radius: 10px;
+
+  background: rgba(40, 15, 15, 0.97);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #f87171;
+
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+
+.mensagemErro.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
