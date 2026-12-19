@@ -11,7 +11,7 @@ exports.criarProduto = async (req, res) => {
 
     const imagemPath = `/uploads/produtos/${imagem.filename}`;
 
-    const produtoCriado = Produto.createProduct(produto, imagemPath);
+    const produtoCriado = await Produto.createProduct(produto, imagemPath);
 
     return res.status(201).json({
       message: "Produto criado com sucesso",

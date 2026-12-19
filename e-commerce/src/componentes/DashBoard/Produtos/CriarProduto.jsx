@@ -108,6 +108,8 @@ const CriarProduto = () => {
         }
     };
 
+    console.log("Produto atual:", produto);
+
     return (
         <div className={`${styles.containerProduto} container-fluid p-4`}>
             

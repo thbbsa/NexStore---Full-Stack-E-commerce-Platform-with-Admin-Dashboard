@@ -11,7 +11,13 @@ class Produto {
                 .input("Marca", sql.NVarChar(100), produto.marca)
                 .input("CategoriaId", sql.Int, produto.categoria)
                 .input("Preco", sql.Decimal(10, 2), produto.preco)
-                .input("PrecoPromocional", sql.Decimal(10, 2), produto.precoPromocional)
+                .input(
+                    "PrecoPromocional",
+                    sql.Decimal(10, 2),
+                    produto.precoPromocional === "" || produto.precoPromocional == null
+                        ? null
+                        : produto.precoPromocional
+                )
                 .input("Estoque", sql.Int, produto.quantidade)
                 .input("SKU", sql.NVarChar(100), produto.sku)
                 .input("Ativo", sql.Bit, produto.ativo)

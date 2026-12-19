@@ -6,9 +6,9 @@ import { formatarCpf, formatarTelefone } from "../../utils/formatters.js";
 
 import useRegister from "./hook/useRegisterValidation.js";
 
-export default function Register() {
-    const navigate = useNavigate();
+import { getPasswordStrength } from "../../utils/validationUtils.js";
 
+export default function Register() {
     const [cpfFormatado, setCpfFormatado] = useState("");
     const [telefoneFormatado, setTelefoneFormatado] = useState("");
     const [showPassword, setShowPassword] = useState(false);

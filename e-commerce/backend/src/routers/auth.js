@@ -30,8 +30,6 @@ const {
 
 const { criarPedido, getPedido, getPedidos, getPedidosStats, getPedidosInfo } = require("../controllers/PedidoController");
 
-const { Pedido } = require("../models/Pedido");
-
 const upload = require("../middleware/upload");
 
 const { avancarStatusPedido } = require("../controllers/avancarStatusPedido");

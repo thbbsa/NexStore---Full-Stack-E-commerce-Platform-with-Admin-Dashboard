@@ -7,6 +7,49 @@ import {
 
 import styles from './css/produtoLista.module.css'
 
+const API_URL = "http://localhost:3000";
+
+// As categorias são fixas no banco (tabela Categorias)
+const CATEGORIAS = {
+  1: "Hardware",
+  2: "Periféricos",
+  3: "Computadores",
+  4: "Games",
+  5: "Celular & Smartphone",
+  6: "Áudio",
+};
+
+const formatarMoeda = (valor) =>
+  Number(valor ?? 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
+// Mostra um espaço reservado quando o produto não tem imagem ou ela não carrega
+const ImagemProduto = ({ caminho, alt }) => {
+  const [erro, setErro] = useState(false);
+
+  if (!caminho || erro) {
+    return (
+      <div className={styles.semImagem}>
+        <i className="bi bi-image"></i>
+        <span>Sem imagem</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.imagemArea}>
+      <img
+        src={`${API_URL}${caminho}`}
+        className={styles.imagemProduto}
+        alt={alt}
+        onError={() => setErro(true)}
+      />
+    </div>
+  );
+};
+
 const ListaProduto = () => {
   const [produtos, setProdutos] = useState([]);
   const [paginaAtual, setPaginaAtual] = useState(1);
@@ -98,18 +141,18 @@ const ListaProduto = () => {
   // Helper de desconto
   // ===============================
   const calcularDesconto = (preco, precoPromocional) => {
-    if (!precoPromocional) return null;
+    if (!precoPromocional || !preco) return null;
     return Math.round(((preco - precoPromocional) / preco) * 100);
   };
 
   return (
-    <div className={`${styles.container} p-4`}>
+    <div className={`${styles.container} p-3  `}>
 
       {/* TÍTULO */}
-      <h1 className="mb-4">Listar Produtos</h1>
+      <h1 className={`${styles.titulo} mb-4`}>Listar Produtos</h1>
 
       {/* FILTROS */}
-      <div className={`${styles.filtersCard} p-4 mb-4`}>
+      <div className={`${styles.filtersCard} p-3 mb-3`}>
         <div className="card-body">
           <div className="row g-3">
 
@@ -143,12 +186,9 @@ const ListaProduto = () => {
                 }}
               >
                 <option value="">Todas</option>
-                <option value="1">Hardware</option>
-                <option value="2">Periféricos</option>
-                <option value="3">Computadores</option>
-                <option value="4">Games</option>
-                <option value="5">Celular & Smartphone</option>
-                <option value="6">Áudio</option>
+                {Object.entries(CATEGORIAS).map(([id, nome]) => (
+                  <option key={id} value={id}>{nome}</option>
+                ))}
               </select>
             </div>
 
@@ -173,23 +213,22 @@ const ListaProduto = () => {
       </div>
 
       {/* LISTA */}
-      <div className="row">
+      <div className={styles.produtosGrid}>
         {produtosPaginados.length > 0 ? (
           produtosPaginados.map((produto) => {
             const desconto = calcularDesconto(produto.Preco, produto.PrecoPromocional);
             const estoqueBaixo = produto.Estoque > 0 && produto.Estoque <= 5;
             const semEstoque = produto.Estoque === 0;
+            const temPromocao = produto.PrecoPromocional > 0;
 
             return (
-              <div className="col-12 col-md-6 col-lg-3 mb-4" key={produto.Id}>
-                <div className={`${styles.containerCard} h-100`}>
+              <div className={styles.produtoItem} key={produto.Id}>
+                <div
+                  className={`${styles.containerCard} ${!produto.Ativo ? styles.produtoInativo : ""} h-100`}
+                >
 
                   {/* IMAGEM */}
-                  <img
-                    src={`http://localhost:3000${produto.Imagem}`}
-                    className={styles.imagemProduto}
-                    alt={produto.Nome}
-                  />
+                  <ImagemProduto caminho={produto.Imagem} alt={produto.Nome} />
 
                   {/* BADGES SOBRE A IMAGEM */}
                   <span
@@ -206,33 +245,39 @@ const ListaProduto = () => {
 
                   <div className={`${styles.cardBodyInner} d-flex flex-column`}>
 
-                    <div className="d-flex justify-content-between align-items-center">
-                      <span className={styles.infoSKU}>SKU: {produto.SKU}</span>
-                      <span className="badge bg-secondary">{produto.Categoria}</span>
+                    <div className={styles.linhaTopo}>
+                      <span className={`${styles.infoSKU} text-truncate`}>SKU: {produto.SKU}</span>
+                      <span className={styles.categoria}>
+                        {CATEGORIAS[produto.CategoriaId] ?? "Sem categoria"}
+                      </span>
                     </div>
 
-                    <h5 className="card-title">{produto.Nome}</h5>
+                    <h5 className={styles.tituloProduto} title={produto.Nome}>
+                      {produto.Nome}
+                    </h5>
 
                     <p className={styles.containerPreco}>
-                      {produto.PrecoPromocional ? (
+                      {temPromocao ? (
                         <>
                           <span className={`${styles.precoAntigo} text-decoration-line-through`}>
-                            R$ {produto.Preco.toFixed(2)}
+                            {formatarMoeda(produto.Preco)}
                           </span>
                           <span className={`${styles.precoAtual} fw-bold text-success`}>
-                            R$ {produto.PrecoPromocional.toFixed(2)}
+                            {formatarMoeda(produto.PrecoPromocional)}
                           </span>
                         </>
                       ) : (
                         <span className={`${styles.precoAtual} fw-bold`}>
-                          R$ {produto.Preco.toFixed(2)}
+                          {formatarMoeda(produto.Preco)}
                         </span>
                       )}
                     </p>
 
                     <div className={`${styles.infoEstoque} ${semEstoque ? styles.estoqueZerado : estoqueBaixo ? styles.estoqueBaixo : ""}`}>
                       <i className="bi bi-box-seam"></i>
-                      <span>Estoque: <strong>{produto.Estoque} unidades</strong></span>
+                      <span>
+                        Estoque: <strong>{produto.Estoque} {produto.Estoque === 1 ? "unidade" : "unidades"}</strong>
+                      </span>
                     </div>
 
                     <div className="mt-auto d-flex gap-2">
@@ -246,6 +291,7 @@ const ListaProduto = () => {
                       <button
                         className={`btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-1 ${styles.botaoAcao}`}
                         onClick={() => handleDesativarProduto(produto.Id)}
+                        disabled={!produto.Ativo}
                       >
                         <i className="bi bi-slash-circle"></i>
                         Desativar
@@ -258,17 +304,15 @@ const ListaProduto = () => {
             );
           })
         ) : (
-          <div className="col-12">
-            <div className="card-body text-white text-center">
-              Nenhum produto encontrado
-            </div>
+          <div className={styles.listaVazia}>
+            Nenhum produto encontrado
           </div>
         )}
       </div>
 
       {/* PAGINAÇÃO */}
       {totalPaginas > 1 && (
-        <nav>
+        <nav className={styles.paginacao}>
           <ul className="pagination justify-content-center">
 
             <li className={`page-item ${paginaAtual === 1 ? "disabled" : ""}`}>
