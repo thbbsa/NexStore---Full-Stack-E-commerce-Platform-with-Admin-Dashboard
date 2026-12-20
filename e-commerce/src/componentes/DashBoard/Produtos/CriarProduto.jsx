@@ -107,9 +107,7 @@ const CriarProduto = () => {
             console.error("Erro de rede:", error);
         }
     };
-
-    console.log("Produto atual:", produto);
-
+    
     return (
         <div className={`${styles.containerProduto} container-fluid p-4`}>
             
