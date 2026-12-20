@@ -139,31 +139,51 @@ const EditarUsuario = () => {
 
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        const changes = getChanges(formOriginal, form);
+    const changes = getChanges(formOriginal, form);
 
-        if (Object.keys(changes).length === 0) {
-            navigate("/dashboard/usuarios");
+    // Normaliza o telefone antes de enviar
+    if (changes.Telefone !== undefined) {
+        changes.Telefone = String(changes.Telefone)
+            .replace(/\D/g, "")
+            .slice(0, 11);
+
+        if (changes.Telefone.length < 10 || changes.Telefone.length > 11) {
+            mostrarMensagemErro("Informe um telefone válido com DDD.");
+            return;
+        }
+    }
+
+    if (Object.keys(changes).length === 0) {
+        navigate("/dashboard/usuarios");
+        return;
+    }
+
+    try {
+        const res = await storeUser({
+            Id: form.Id,
+            ...changes
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            mostrarMensagemErro(data.message);
             return;
         }
 
-        try {
-            const res = await storeUser({ Id: form.Id, ...changes });
-            const data = await res.json();
+        mostrarMensagemSucesso(
+            `Dados de ${form.Nome} atualizados com sucesso!`
+        );
 
-            if (!res.ok) {
-                mostrarMensagemErro(data.message);
-                return;
-            }
+        setTimeout(() => navigate("/dashboard/usuarios"), 3000);
 
-            mostrarMensagemSucesso(`Dados de ${form.Nome} atualizados com sucesso!`);
-            setTimeout(() => navigate("/dashboard/usuarios"), 3000)
-        } catch (error) {
-            console.error(error);
-            mostrarMensagemErro();
-        }
-    };
+    } catch (error) {
+        console.error("Erro ao atualizar usuário:", error);
+        mostrarMensagemErro();
+    }
+};
 
     const handleSalvarEndereco = async (dadosEndereco) => {
         const isNovo = !modalEndereco.endereco;

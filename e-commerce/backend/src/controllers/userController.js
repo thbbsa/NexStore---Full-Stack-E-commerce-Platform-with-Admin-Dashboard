@@ -9,6 +9,13 @@ const SECRET_KEY = process.env.JWT_SECRET;
 async function cadastrarUsuario(req, res, adminCriando) {
     const infoUser = { ...req.body };
 
+    infoUser.telefone = String(infoUser.telefone ?? "").replace(/\D/g, "");
+    infoUser.cpf = String(infoUser.cpf ?? "").replace(/\D/g, "");
+
+    if (infoUser.cpf.length !== 11 || infoUser.telefone.length < 10 || infoUser.telefone.length > 11) {
+        return res.status(400).json({ message: "CPF ou telefone inválido." });
+    }
+
     if (!adminCriando || !["user", "admin"].includes(infoUser.role)) {
         infoUser.role = "user";
     }
@@ -137,10 +144,11 @@ exports.updateUser = async (req, res) => {
             }
         }
 
-        if (updates.Telefone) {
-            const existingTelefone = await User.findByTelefone(updates.Telefone);
-            if (existingTelefone && existingTelefone.Id != id) {
-                return res.status(400).json({ message: "Telefone já registrado." });
+        if (updates.Telefone !== undefined) {
+            updates.Telefone = String(updates.Telefone).replace(/\D/g, "");
+
+            if (updates.Telefone.length < 10 || updates.Telefone.length > 11) {
+                return res.status(400).json({ message: "Telefone inválido. Informe o DDD e o número." });
             }
         }
 

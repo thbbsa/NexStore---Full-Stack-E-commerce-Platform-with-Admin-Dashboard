@@ -198,7 +198,7 @@ const Pedido = () => {
                                         ? "…"
                                         : statsErro
                                             ? "—"
-                                            : `R$ ${stats?.TotalVendas?.toLocaleString("pt-BR") ?? "0,00"}`}
+                                            : `R$ ${stats?.TotalVendas?.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) ?? "0,00"}`}
                                 </p>
                             </div>
                         </div>
